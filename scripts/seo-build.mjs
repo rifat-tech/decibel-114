@@ -12,6 +12,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 const { PRODUCTS, CATEGORIES } = await vite.ssrLoadModule('/src/lib/catalog.js');
 const { IT_SOLUTIONS, AGRICULTURE, unsplash, solutionsFor } = await vite.ssrLoadModule('/src/segments.js');
 const { SITE_URL, SITE_NAME, DEFAULT_DESC, DEFAULT_IMAGE, canonical, productLd, serviceLd, abs } = await vite.ssrLoadModule('/src/lib/seo.js');
+const { specRows } = await vite.ssrLoadModule('/src/lib/specs.js');
 await vite.close();
 
 const IMG_CDN = 'https://e4b4vq9ke3.tenbytecdn.com/image/cache/catalog/';
@@ -131,9 +132,15 @@ let n = 0;
 for (const p of products) {
   const cat = catName[p.categoryId] || '';
   const rel = relatedTo(p), sol = solutionsFor(p);
-  const specs = (p.specs || []).filter((x) => x.value).slice(0, 12);
-  const desc = clip(`Buy ${p.name} in Bangladesh from Decibel-114. ${p.price ? `Price ${money(p.price)}. ` : ''}${p.shortDescription || specs.slice(0, 3).map((x) => x.value).join(', ')}. Official warranty, delivery across Bangladesh.`, 300);
-  const title = clip(`${p.name}${p.price ? ' Price in Bangladesh' : ''}`, 110);
+  // Spec rows (typed + read from the name), e.g. [["Screen","23.8-inch"],["Refresh rate","260Hz"]]
+  const sheet = specRows(p);
+  const specs = [...sheet.rows].map(([id, v]) => [id.split('|')[1], v]).slice(0, 14);
+  const points = sheet.highlights.slice(0, 6);
+  const keyLine = specs.slice(0, 3).map(([, v]) => clip(v, 40)).join(', ') || clip(p.shortDescription || points[0] || '', 70);
+  // Search results show ~155 characters of the description and ~60 of the title: lead with what people search.
+  const desc = clip(`${p.name}${p.price ? ` price ${money(p.price)}` : ''} in Bangladesh. ${keyLine ? `${keyLine}. ` : ''}Official warranty & fast delivery.`, 158);
+  const short = p.name.length > 52 ? clip(p.name, 52).replace(/…$/, '') : p.name;
+  const title = p.price ? `${short} Price in BD` : short;
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
     ...(cat ? [{ '@type': 'ListItem', position: 2, name: cat, item: `${SITE_URL}/shop?cat=${p.categoryId}` }] : []),
@@ -142,10 +149,11 @@ for (const p of products) {
     `<h1>${esc(p.name)}</h1>${p.images?.[0] ? `<img src="${esc(abs(p.images[0]))}" alt="${esc(p.name)}" width="400" height="400" />` : ''}` +
     `<p>${p.price ? `Price: ${money(p.price)}` : 'Price on request'}${p.brand ? ` · Brand: ${esc(p.brand)}` : ''}</p>` +
     (p.description ? `<p>${esc(clip(p.description, 1200))}</p>` : '') +
-    (specs.length ? `<h2>Specifications</h2><ul>${specs.map((x) => `<li>${x.key ? `<b>${esc(x.key)}:</b> ` : ''}${esc(x.value)}</li>`).join('')}</ul>` : '') +
+    (specs.length ? `<h2>Specifications</h2><ul>${specs.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>` : '') +
+    (points.length ? `<h2>Key features</h2><ul>${points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
     (sol.length ? `<h2>Need it installed?</h2><ul>${sol.map((x) => `<li><a href="${x.href.replace('#', '/#')}">${esc(x.t)}</a> (${esc(x.area)})</li>`).join('')}</ul>` : '') +
     (rel.length ? `<h2>Similar products</h2><ul>${rel.map((x) => `<li><a href="/product/${x.slug}/">${esc(x.name)}</a></li>`).join('')}</ul>` : '');
-  urls.push([page({ urlPath: `/product/${p.slug}`, title, description: desc, image: abs(p.images?.[0]), ld: [productLd(p), crumbs], body, type: 'product' }), p.price ? '0.7' : '0.5', 'weekly']);
+  urls.push([page({ urlPath: `/product/${p.slug}`, title, description: desc, image: abs(p.images?.[0]), ld: [productLd(p, specs), crumbs], body, type: 'product' }), p.price ? '0.7' : '0.5', 'weekly']);
   n++;
 }
 

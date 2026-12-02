@@ -49,7 +49,9 @@ export function useSeo({ title, description, path, image, keywords, jsonLd } = {
 export const abs = (u) => (!u ? undefined : u.startsWith('http') ? u : SITE_URL + (u.startsWith('/') ? u : '/' + u));
 
 /** schema.org Product, shared by the live page and the static SEO build. */
-export function productLd(p) {
+// Google's merchant listings also look for returns, delivery and the spec rows.
+// Delivery matches the store defaults (৳80 in Dhaka, free from ৳10,000); returns: 7 days.
+export function productLd(p, specs = []) {
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.id,
     image: (p.images || []).slice(0, 3).map(abs).filter(Boolean),
@@ -57,9 +59,15 @@ export function productLd(p) {
     brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined,
     url: canonical(`/product/${p.slug}`),
   };
+  if (specs.length) ld.additionalProperty = specs.slice(0, 15).map(([name, value]) => ({ '@type': 'PropertyValue', name, value: String(value).slice(0, 200) }));
   if (p.price > 0) {
+    const free = p.price >= 10000;
     ld.offers = { '@type': 'Offer', priceCurrency: 'BDT', price: p.price, url: ld.url, itemCondition: 'https://schema.org/NewCondition',
-      availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/BackOrder', seller: { '@type': 'Organization', name: SITE_NAME } };
+      availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/BackOrder', seller: { '@type': 'Organization', name: SITE_NAME },
+      priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'BD', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 7, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/FreeReturn' },
+      shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: free ? 0 : 80, currency: 'BDT' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BD' },
+        deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' } } } };
   }
   return ld;
 }

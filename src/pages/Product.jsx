@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { compareTable } from '../lib/specs';
+import { compareTable, specRows } from '../lib/specs';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuArrowRight, LuHeart, LuMinus, LuPlus, LuShieldCheck, LuTruck, LuFileText, LuRotateCcw, LuStore, LuArrowLeftRight } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
@@ -30,12 +30,15 @@ export default function Product() {
 
   useEffect(() => { setP(undefined); setImg(0); setQty(1); setOpt(null); getProductBySlug(slug).then(setP).catch(() => setP(null)); }, [slug]);
   useEffect(() => { if (p?.id) { sh.viewed(p.id); trackProduct(p.slug); } }, [p?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const seoSpecs = p ? [...specRows(p).rows].map(([id, v]) => [id.split('|')[1], v]).slice(0, 14) : [];
+  const keyLine = seoSpecs.slice(0, 3).map(([, v]) => String(v).slice(0, 40)).join(', ');
+  const shortName = p && p.name.length > 52 ? p.name.slice(0, 52).replace(/\s\S*$/, '') : p?.name;
   useSeo(p ? {
-    title: `${p.name}${p.price ? ` price in Bangladesh` : ''}`,
-    description: `Buy ${p.name} in Bangladesh from Decibel-114. ${p.price ? `Price ${money(p.price)}. ` : ''}${String(p.shortDescription || '').slice(0, 110)} Official warranty and delivery across Bangladesh.`.slice(0, 300),
+    title: p.price ? `${shortName} Price in BD` : shortName,
+    description: `${p.name}${p.price ? ` price ${money(p.price)}` : ''} in Bangladesh. ${keyLine ? `${keyLine}. ` : ''}Official warranty & fast delivery.`.slice(0, 158),
     path: `/product/${p.slug}`,
     image: abs(p.images?.[0]),
-    jsonLd: productLd(p),
+    jsonLd: productLd(p, seoSpecs),
   } : { title: 'Product' });
   // Closest matches first: same subcategory, then same brand, then nearest price. Eight links keep every product reachable.
   const related = useMemo(() => {
