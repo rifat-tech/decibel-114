@@ -2174,3 +2174,9 @@ input[type="color"] { width: 44px; height: 34px; padding: 2px; border-radius: 8p
 }
 .cmpx-row.diff .cmpx-val.blank { background: transparent; }
 .cmpx-search input, .cmpx-search input:focus { border: 0 !important; box-shadow: none !important; outline: 0; padding: 10px 0 !important; min-height: 0; background: transparent; }
+/* product page: grouped spec sheet */
+.spec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.spec-head .link-strong { background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 700; }
+.specs-grouped .spec-group th { background: var(--ink, #0A0A0A); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; }
+.spec-sub { margin: 18px 0 8px; font-size: 16px; }
+.spec-points { margin: 0; padding-left: 20px; display: grid; gap: 5px; line-height: 1.55; }

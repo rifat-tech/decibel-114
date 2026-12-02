@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { compareTable } from '../lib/specs';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LuArrowRight, LuHeart, LuMinus, LuPlus, LuShieldCheck, LuTruck, LuFileText, LuRotateCcw, LuStore, LuArrowLeftRight } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
@@ -44,6 +45,7 @@ export default function Product() {
       .sort((a, b) => score(a) - score(b) || Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 8);
   }, [p, products]);
   const solutions = useMemo(() => (p ? solutionsFor(p, content.it, content.agri) : []), [p, content]);
+  const sheet = useMemo(() => compareTable(p ? [p] : []), [p]);
 
   if (p === undefined) return <Spinner full />;
   if (!p) return <div className="container"><Empty title="This product is no longer listed" action="Browse all products" to="/shop">It may have been renamed or sold out.</Empty></div>;
@@ -83,16 +85,24 @@ export default function Product() {
             <h2>Overview</h2>
             <div className="prose">{String(p.description || p.shortDescription).split('\n').filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}</div>
           </section>
-          {p.specs?.length > 0 && (
-            <section className="pd-section">
-              <h2>Specifications</h2>
-              <table className="specs"><tbody>
-                {p.specs.map((s, i) => <tr key={i}><th>{s.key}</th><td>{s.value}</td></tr>)}
-                <tr><th>Brand</th><td>{p.brand}</td></tr>
-                <tr><th>Warranty</th><td>{p.warranty || 'Ask us'}</td></tr>
-              </tbody></table>
-            </section>
-          )}
+          <section className="pd-section">
+            <div className="spec-head"><h2>Specifications</h2><button type="button" className="link-strong" onClick={() => { sh.setCompare([p.id, ...sh.compare.filter((x) => x !== p.id)]); nav('/compare'); }}><LuArrowLeftRight /> Compare with others</button></div>
+            <table className="specs specs-grouped"><tbody>
+              {sheet.groups.map((g) => [
+                <tr key={g.group} className="spec-group"><th colSpan={2}>{g.group}</th></tr>,
+                ...g.rows.map((r) => <tr key={g.group + r.label}><th>{r.label}</th><td>{r.values[0]}</td></tr>),
+              ])}
+              <tr className="spec-group"><th colSpan={2}>Warranty &amp; brand</th></tr>
+              <tr><th>Brand</th><td>{p.brand}</td></tr>
+              <tr><th>Warranty</th><td>{p.warranty || 'Ask us'}</td></tr>
+            </tbody></table>
+            {sheet.highlights[0]?.length > 0 && (
+              <>
+                <h3 className="spec-sub">Key features</h3>
+                <ul className="spec-points">{sheet.highlights[0].map((t, i) => <li key={i}>{t}</li>)}</ul>
+              </>
+            )}
+          </section>
         </div>
 
         <aside className="buybox">
