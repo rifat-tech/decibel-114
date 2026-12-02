@@ -8,6 +8,7 @@ const useStored = (k) => {
   useEffect(() => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } }, [k, v]);
   return [v, setV];
 };
+export const COMPARE_MAX = 3;
 const Ctx = createContext(null);
 export function ShopperProvider({ children }) {
   const [wish, setWish] = useStored('d114_wish');
@@ -20,10 +21,11 @@ export function ShopperProvider({ children }) {
     inCompare: (id) => compare.includes(id),
     toggleCompare: (id) => setCompare((c) => {
       if (c.includes(id)) return c.filter((x) => x !== id);
-      if (c.length >= 4) { toast('You can compare up to 4 products.'); return c; }
+      if (c.length >= COMPARE_MAX) { toast(`You can compare up to ${COMPARE_MAX} products. Remove one first.`); return c; }
       return [...c, id];
     }),
     clearCompare: () => setCompare([]),
+    setCompare: (ids) => setCompare([...new Set(ids)].slice(0, COMPARE_MAX)),
     viewed: (id) => setRecent((c) => [id, ...c.filter((x) => x !== id)].slice(0, 12)),
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

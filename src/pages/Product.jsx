@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LuArrowRight, LuHeart, LuMinus, LuPlus, LuShieldCheck, LuTruck, LuFileText, LuRotateCcw, LuStore } from 'react-icons/lu';
+import { LuArrowRight, LuHeart, LuMinus, LuPlus, LuShieldCheck, LuTruck, LuFileText, LuRotateCcw, LuStore, LuArrowLeftRight } from 'react-icons/lu';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { PhotoPending } from '../components/DeviceArt';
 import ProductCard from '../components/ProductCard';
@@ -132,7 +132,7 @@ export default function Product() {
           {p.price > 0 && p.stock > 0 && <button className="btn btn-yellow btn-lg btn-block" onClick={() => { cart.add(p, qty, opt || options?.values?.[0] || null); nav('/checkout'); }}>Buy now</button>}
           <div className="buy-alt">
             <button className={`btn btn-ghost ${sh.hasWish(p.id) ? 'on' : ''}`} onClick={() => sh.toggleWish(p.id)}><LuHeart /> {sh.hasWish(p.id) ? 'Saved' : 'Save'}</button>
-            <label className="btn btn-ghost compare-btn"><input type="checkbox" checked={sh.inCompare(p.id)} onChange={() => sh.toggleCompare(p.id)} /> Compare</label>
+            <button className="btn btn-ghost" onClick={() => { sh.setCompare([p.id, ...sh.compare.filter((x) => x !== p.id)]); nav('/compare'); }}><LuArrowLeftRight /> Compare</button>
             <Link to={`/quote?items=${encodeURIComponent(`${p.name} × ${Math.max(qty, 5)}`)}`} className="btn btn-ghost"><LuFileText /> Bulk quote</Link>
             {wa && <a href={wa} target="_blank" rel="noreferrer" className="btn btn-ghost"><FaWhatsapp /> WhatsApp</a>}
           </div>

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { LuX } from 'react-icons/lu';
 import { ProductVisual } from '../components/DeviceArt';
 import { useStore } from '../context/StoreContext';
-import { useShopper } from '../context/ShopperContext';
+import { useShopper, COMPARE_MAX } from '../context/ShopperContext';
 
 export default function CompareBar() {
   const sh = useShopper();
@@ -16,12 +16,12 @@ export default function CompareBar() {
       {show && (
         <motion.div className="compare-bar" initial={{ y: 80 }} animate={{ y: 0 }} exit={{ y: 80 }}>
           <div className="container compare-bar-row">
-            <b>Compare ({items.length}/4)</b>
+            <b>Compare ({items.length}/{COMPARE_MAX})</b>
             <div className="compare-thumbs">{items.map((p) => (
               <span key={p.id} className="compare-thumb"><ProductVisual product={p} /><button onClick={() => sh.toggleCompare(p.id)} aria-label={`Remove ${p.name}`}><LuX /></button></span>
             ))}</div>
             <button className="btn btn-ghost btn-sm" onClick={sh.clearCompare}>Clear</button>
-            <Link to="/compare" className="btn btn-primary btn-sm">Compare now</Link>
+            <Link to={`/compare?p=${items.map((p) => p.slug).join(',')}`} className="btn btn-primary btn-sm">{items.length > 1 ? 'Compare now' : 'Add more & compare'}</Link>
           </div>
         </motion.div>
       )}

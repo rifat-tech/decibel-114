@@ -2111,3 +2111,66 @@ input[type="color"] { width: 44px; height: 34px; padding: 2px; border-radius: 8p
 .dcn-parties .qt-to { margin-bottom: 12px; }
 /* item details under a line (brand, model, serial no.) keep the line breaks typed in the form */
 .ix-table td small { white-space: pre-line; line-height: 1.5; }
+/* Compare page (GSMArena style): sticky product header, grouped spec rows, differences highlighted */
+.cmpx { padding-top: 22px; padding-bottom: 40px; --lab: 170px; }
+.cmpx-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; margin-bottom: 14px; }
+.cmpx-top h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.cmpx-top h1 svg { color: var(--blue); }
+.cmpx-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.cmpx-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.cmpx-toggle input { accent-color: var(--blue); width: 16px; height: 16px; }
+.cmpx-head, .cmpx-row { display: grid; grid-template-columns: var(--lab) repeat(var(--n), minmax(0, 1fr)); }
+.cmpx-head { position: sticky; top: var(--hdr, 64px); z-index: 6; background: var(--white, #fff); border: 1px solid var(--line-soft); border-radius: var(--r) var(--r) 0 0; box-shadow: 0 8px 18px -14px rgba(10,20,40,.35); }
+.cmpx-head-lab { display: flex; align-items: flex-end; padding: 14px; }
+.cmpx-slot { position: relative; padding: 14px 14px 12px; border-left: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cmpx-slot.empty { justify-content: center; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(25,181,240,.035) 10px 20px); }
+.cmpx-slot-n { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cmpx-x { position: absolute; top: 6px; right: 6px; }
+.cmpx-img { display: block; height: 120px; } .cmpx-img > * { width: 100%; height: 100%; object-fit: contain; }
+.cmpx-name { font-weight: 700; font-size: 14px; line-height: 1.3; color: inherit; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cmpx-hprice { color: var(--blue); font-size: 15px; }
+.cmpx-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.cmpx-pick { position: relative; }
+.cmpx-search { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; background: #fff; }
+.cmpx-search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(25,181,240,.18); }
+.cmpx-search svg { color: var(--muted); flex-shrink: 0; }
+.cmpx-search input { border: 0; outline: 0; padding: 10px 0; width: 100%; font: inherit; background: transparent; }
+.cmpx-sugg { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; list-style: none; margin: 0; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(10,20,40,.35); max-height: 360px; overflow-y: auto; min-width: 240px; }
+.cmpx-sugg-h { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 8px 4px; }
+.cmpx-sugg button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border-radius: 8px; }
+.cmpx-sugg button:hover, .cmpx-sugg button:focus-visible { background: #EEF8FD; }
+.cmpx-sugg-img { width: 40px; height: 40px; flex-shrink: 0; } .cmpx-sugg-img > * { width: 100%; height: 100%; object-fit: contain; }
+.cmpx-sugg b { display: block; font-size: 13px; line-height: 1.3; }
+.cmpx-sugg small { color: var(--blue); font-weight: 700; font-size: 12px; }
+.cmpx-none { font-size: 13px; color: var(--muted); margin: 6px 2px 0; }
+.cmpx-body { border: 1px solid var(--line-soft); border-top: 0; border-radius: 0 0 var(--r) var(--r); background: #fff; overflow: hidden; }
+.cmpx-sec-h { margin: 0; padding: 9px 14px; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--ink, #0A0A0A); }
+.cmpx-row { border-top: 1px solid var(--line-soft); }
+.cmpx-sec-h + .cmpx-row { border-top: 0; }
+.cmpx-lab { padding: 10px 14px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.cmpx-val { padding: 10px 14px; font-size: 14px; line-height: 1.5; border-left: 1px solid var(--line-soft); min-width: 0; overflow-wrap: anywhere; }
+.cmpx-row.diff .cmpx-val { background: #FFF8E1; }
+.cmpx-row.diff .cmpx-lab { color: var(--ink, #0A0A0A); }
+.cmpx-row.diff .cmpx-lab::after { content: '≠'; margin-left: 6px; color: #C98A00; font-weight: 800; }
+.cmpx-na { color: #B5BCC4; }
+.cmpx-price { display: grid; gap: 2px; font-weight: 800; color: var(--blue); }
+.cmpx-price s { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+.cmpx-price em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 12px; font-weight: 700; color: #15803D; }
+.cmpx-ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; }
+.cmpx-same { padding: 16px 14px; margin: 0; }
+.cmpx-empty { border: 1px dashed var(--line); border-top: 0; border-radius: 0 0 var(--r) var(--r); padding: 26px; text-align: center; color: var(--muted); }
+/* phones: product columns only; each row's label sits above its values, like GSMArena mobile */
+@media (max-width: 720px) {
+  .cmpx-head, .cmpx-row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .cmpx-head-lab { display: none; }
+  .cmpx-head-lab + .cmpx-slot, .cmpx-row .cmpx-lab + .cmpx-val { border-left: 0; }
+  .cmpx-row .cmpx-lab { grid-column: 1 / -1; padding: 8px 10px 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; }
+  .cmpx-row.diff .cmpx-lab { background: #FFF8E1; }
+  .cmpx-val { padding: 4px 10px 9px; font-size: 13px; }
+  .cmpx-slot { padding: 10px 8px; }
+  .cmpx-img { height: 80px; }
+  .cmpx-name { font-size: 12.5px; }
+  .cmpx-actions .btn { padding: 6px 8px; font-size: 12px; }
+}
+.cmpx-row.diff .cmpx-val.blank { background: transparent; }
+.cmpx-search input, .cmpx-search input:focus { border: 0 !important; box-shadow: none !important; outline: 0; padding: 10px 0 !important; min-height: 0; background: transparent; }
