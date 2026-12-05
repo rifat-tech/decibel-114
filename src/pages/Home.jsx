@@ -69,6 +69,9 @@ const WHY = [
   [LuMessageCircle, 'Real people to help', 'Ask in chat. Our team answers questions before and after you buy.'],
 ];
 
+// Our own photos have small sharp copies in /img/t (scripts/thumbs.py): a 1,500 px photo shrunk to an 80 px tile looks soft.
+const thumb = (u) => (u && u.startsWith('/img/p/') ? u.replace('/img/p/', '/img/t/').replace(/\.(png|jpe?g)$/i, '.webp') : u);
+
 export default function Home() {
   useTitle('');
   const { categories, products, catById, settings, loading, error } = useStore();
@@ -101,10 +104,10 @@ export default function Home() {
       <div className="container">
         <Carousel label="Shop by category" className="ap-cats">
           {(loading ? [] : categories).map((c) => {
-            const img = c.image || categoryPhoto(products, c.id);
+            const img = thumb(c.image || categoryPhoto(products, c.id));
             return (
               <Link key={c.id} to={`/shop?cat=${c.id}`} className="ap-cat">
-                <span className="ap-cat-img">{img && <img src={img} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}</span>
+                <span className="ap-cat-img">{img && <img src={img} alt="" loading="lazy" decoding="async" width="110" height="84" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}</span>
                 <span>{c.short || c.name}</span>
               </Link>
             );
