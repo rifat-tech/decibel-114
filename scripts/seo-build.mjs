@@ -83,6 +83,7 @@ urls.push([page({ urlPath: '/', title: '', description: DEFAULT_DESC, ld: org,
 for (const seg of [IT_SOLUTIONS, AGRICULTURE]) {
   const body = `<h1>${esc(seg.title)}</h1><p>${esc(seg.intro)}</p>${nav}<h2>${esc(seg.servicesTitle)}</h2>` +
     seg.services.map((s) => `<section id="${s.slug}"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${s.inc.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>Price: TBA</p></section>`).join('') +
+    ((seg.materials || []).length ? `<h2>${esc(seg.materialsTitle)}</h2>${seg.materials.map(([t, d]) => `<h3>${esc(t)}</h3><ul>${String(d).split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}` : '') +
     `<h2>${esc(seg.industriesTitle)}</h2><ul>${seg.industries.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` +
     `<h2>Questions, answered</h2>${seg.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
   urls.push([page({ urlPath: seg.path, title: seg.seoTitle, description: seg.seoDescription, keywords: seg.keywords, image: unsplash(seg.hero, 1200), ld: serviceLd(seg), body }), '0.9', 'weekly']);

@@ -10,6 +10,7 @@
     "seo": "node scripts/seo-build.mjs"
   },
   "dependencies": {
+    "exceljs": "^4.4.0",
     "firebase": "12.18.0",
     "framer-motion": "11.11.9",
     "html2canvas": "^1.4.1",

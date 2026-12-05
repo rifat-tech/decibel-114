@@ -181,6 +181,13 @@ function SegmentEditor({ v, set, categories }) {
         <PairsField label="How we work (steps)" value={v.steps} onChange={(steps) => set({ steps })} titleLabel="Step" textLabel="One sentence" addLabel="Add step" />
       </section>
       <section className="panel narrow-panel">
+        <h2>Installation materials</h2>
+        <p className="muted small">Pipes, fittings and fixings used on site. One group per card; put each item on its own line.</p>
+        <Field label="Heading"><input value={v.materialsTitle || ''} onChange={(e) => set({ materialsTitle: e.target.value })} /></Field>
+        <Field label="Short intro"><textarea rows={2} value={v.materialsIntro || ''} onChange={(e) => set({ materialsIntro: e.target.value })} /></Field>
+        <PairsField label="Groups" value={v.materials || []} onChange={(materials) => set({ materials })} titleLabel="Group name" textLabel="Items (one per line)" addLabel="Add group" long />
+      </section>
+      <section className="panel narrow-panel">
         <Field label="Industries heading"><input value={v.industriesTitle} onChange={(e) => set({ industriesTitle: e.target.value })} /></Field>
         <LinesField label="Industries" value={v.industries} onChange={(industries) => set({ industries })} rows={6} />
         <Field label="Brands heading"><input value={v.brandsTitle} onChange={(e) => set({ brandsTitle: e.target.value })} /></Field>

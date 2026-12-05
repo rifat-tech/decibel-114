@@ -51,6 +51,8 @@ const Quotations = lazy(() => import('./pages/admin/Quotations'));
 const NewQuotation = lazy(() => import('./pages/admin/NewQuotation'));
 const QuotationPage = lazy(() => import('./pages/admin/QuotationPage'));
 const ChallanPage = lazy(() => import('./pages/admin/ChallanPage'));
+const CostSheets = lazy(() => import('./pages/admin/CostSheets'));
+const CostSheet = lazy(() => import('./pages/admin/CostSheet'));
 
 function RequireUser({ children }) {
   const { user, loading } = useAuth();
@@ -143,6 +145,8 @@ export default function App() {
                       <Route path="quotations" element={<RequireStaff area="sales"><Quotations /></RequireStaff>} />
                       <Route path="quotations/new" element={<RequireStaff area="sales"><NewQuotation /></RequireStaff>} />
                       <Route path="quotations/:id/edit" element={<RequireStaff area="sales"><NewQuotation /></RequireStaff>} />
+                      <Route path="costsheets" element={<RequireStaff area="sales"><CostSheets /></RequireStaff>} />
+                      <Route path="costsheets/:id" element={<RequireStaff area="sales"><CostSheet /></RequireStaff>} />
                       <Route path="leads" element={<RequireStaff area="sales"><Leads /></RequireStaff>} />
                       <Route path="customers" element={<RequireStaff area="sales"><Customers /></RequireStaff>} />
                       <Route path="inbox" element={<Inbox />} />

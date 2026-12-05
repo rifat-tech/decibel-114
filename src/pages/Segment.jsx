@@ -115,6 +115,18 @@ function SegmentPage({ which, name }) {
         </ol>
       </section>}
 
+      {data.materials?.length > 0 && <section className="container segp-sec">
+        <div className="segp-head"><h2>{data.materialsTitle || 'Installation materials.'}</h2>{data.materialsIntro && <p>{data.materialsIntro}</p>}</div>
+        <div className="segp-mats">
+          {data.materials.map(([t, d]) => (
+            <div key={t} className="segp-mat">
+              <h3><LuWrench aria-hidden="true" /> {t}</h3>
+              <ul>{String(d || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>}
+
       {(data.industries?.length > 0 || data.brands?.length > 0) && <section className="container segp-sec">
         {data.industries?.length > 0 && <div className="segp-head"><h2>{data.industriesTitle}</h2></div>}
         {data.industries?.length > 0 && <ul className="segp-chips">{data.industries.map((x) => <li key={x}><LuBuilding2 /> {x}</li>)}</ul>}

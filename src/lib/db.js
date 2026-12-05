@@ -154,7 +154,7 @@ export async function getContent() {
   };
 }
 // Firestore cannot hold a list inside a list, so [title, text] pairs are saved as {t, d}.
-const PAIRS = ['steps', 'why', 'faq'];
+const PAIRS = ['steps', 'why', 'faq', 'materials'];
 function toStore(v) { const o = { ...v }; PAIRS.forEach((k) => { if (Array.isArray(o[k])) o[k] = o[k].map(([t, d]) => ({ t: t || '', d: d || '' })); }); return o; }
 function fromStore(v) { const o = { ...v }; PAIRS.forEach((k) => { if (Array.isArray(o[k])) o[k] = o[k].map((x) => (Array.isArray(x) ? x : [x.t, x.d])); }); return o; }
 export const saveContent = (key, value) => C('settings').set(CONTENT_DOCS[key], { ...toStore(value), updatedAt: Date.now() });
@@ -290,8 +290,11 @@ export const myOrders = (uid) => C('orders').list({ where: [['uid', '==', uid]] 
 // Quotations live in the orders collection too (source: 'quotation', no extra database rules),
 // but they are offers, not sales: keep them out of Orders, the dashboard and customer totals.
 const allOrders = () => C('orders').list({ order: ['createdAt', 'desc'], limit: 1000 });
-export const adminListOrders = () => allOrders().then((l) => l.filter((o) => o.source !== 'quotation'));
+// Cost sheets (internal costing, source: 'costsheet') are stored the same way and also kept out.
+const NOT_SALES = new Set(['quotation', 'costsheet']);
+export const adminListOrders = () => allOrders().then((l) => l.filter((o) => !NOT_SALES.has(o.source)));
 export const adminListQuotations = () => allOrders().then((l) => l.filter((o) => o.source === 'quotation'));
+export const adminListCostSheets = () => allOrders().then((l) => l.filter((o) => o.source === 'costsheet'));
 export const adminGetOrder = (id) => C('orders').get(id);
 export const adminDeleteOrder = (id) => C('orders').remove(id);
 export async function updateOrder(order, patch, by = 'staff') {

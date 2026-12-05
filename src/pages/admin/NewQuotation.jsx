@@ -73,7 +73,10 @@ export default function NewQuotation() {
         if (dupFrom) form.head.no = nextNumber(qs, year);
         setOriginal(id ? o : null); setF(form);
       } else {
-        const form = toForm({}, s);
+        // "Make quotation" on a cost sheet leaves a draft (customer, items, VAT) for this form.
+        let draft = {};
+        if (sp.get('draft')) { try { draft = JSON.parse(sessionStorage.getItem('d114-quote-draft') || '{}'); } catch { draft = {}; } sessionStorage.removeItem('d114-quote-draft'); }
+        const form = toForm(draft, s);
         form.head.no = nextNumber(qs, year);
         setF(form);
       }

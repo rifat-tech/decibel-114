@@ -51,6 +51,14 @@ export const IT_SOLUTIONS = {
   ],
   industriesTitle: 'Industries we serve.',
   industries: ['Corporate offices', 'Factories and garments', 'Banks and financial institutions', 'Hospitals and clinics', 'Schools and universities', 'Hotels and restaurants', 'ISPs and telecom', 'Retail and showrooms', 'Warehouses and logistics', 'Government and NGOs'],
+  materialsTitle: 'Installation materials we use.',
+  materialsIntro: 'Cables run through RFL PVC conduit, channel and fittings, finished with proper saddles, boxes and fixings. Every item and length is listed on your quotation.',
+  materials: [
+    ['Conduit pipe (RFL)', '1" PVC pipe\n¾" PVC pipe\n½" PVC pipe\nSold and fitted per foot'],
+    ['Pipe fittings (RFL)', 'PVC bend: 1", ¾", ½"\nPVC socket: 1", ¾", ½"\nPVC elbow: 1", ¾", ½"\nPVC push tee: 1", ¾", ½"'],
+    ['Channel & flexible pipe', 'PVC channel (RFL): 1", ¾", ½"\nFlexible pipe: 1", ¾" (RFL), ½" (RFL)\nSaddle clamps (RFL)'],
+    ['Boxes & fixings', 'PVC MK box\nPVC cable ties and PVC tape\nRawl plugs and rawl bolts\nMK screws and star screws\nCable clips'],
+  ],
   brandsTitle: 'Technology partners.',
   brands: ['Ubiquiti UniFi', 'Ruckus', 'Ruijie Reyee', 'Cambium Networks', 'Huawei eKit', 'MikroTik', 'Grandstream', 'WatchGuard', 'Panda Security', 'Starlink'],
   steps: [
@@ -111,6 +119,9 @@ export const AGRICULTURE = {
   ],
   industriesTitle: 'Who we work with.',
   industries: ['Crop and rice farms', 'Vegetable and fruit growers', 'Tea and plantation estates', 'Poultry farms', 'Dairy and cattle farms', 'Fish and shrimp farms', 'Greenhouses and nurseries', 'Agro-processing and cold storage', 'Cooperatives and NGOs', 'Agricultural research'],
+  materialsTitle: '',
+  materialsIntro: '',
+  materials: [],
   brandsTitle: '',
   brands: [],
   steps: [
