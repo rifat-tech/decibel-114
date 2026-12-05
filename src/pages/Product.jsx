@@ -7,6 +7,7 @@ import { FaWhatsapp } from 'react-icons/fa6';
 import { PhotoPending } from '../components/DeviceArt';
 import ProductCard from '../components/ProductCard';
 import ZoomImage from '../components/ZoomImage';
+import { thumb } from '../lib/img';
 import { Empty, Spinner, StockTag } from '../components/ui';
 import { abs, productLd, useSeo } from '../lib/seo';
 import { getProductBySlug } from '../lib/db';
@@ -83,7 +84,7 @@ export default function Product() {
               </motion.div>
             </AnimatePresence>
           </div>
-          {images.length > 1 && <div className="thumbs">{images.map((s, i) => <button key={s} className={i === img ? 'on' : ''} onClick={() => setImg(i)} aria-label={`Image ${i + 1}`}><img src={s} alt="" /></button>)}</div>}
+          {images.length > 1 && <div className="thumbs">{images.map((s, i) => <button key={s} className={i === img ? 'on' : ''} onClick={() => setImg(i)} aria-label={`Image ${i + 1}`}><img src={thumb(s)} alt="" /></button>)}</div>}
           <section className="pd-section">
             <h2>Overview</h2>
             <div className="prose">{String(p.description || p.shortDescription).split('\n').filter(Boolean).map((t, i) => <p key={i}>{t}</p>)}</div>

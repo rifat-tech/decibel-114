@@ -66,7 +66,7 @@ export function AdminProducts() {
               {shown.slice(0, limit).map((p) => (
                 <tr key={p.id} className={sel.includes(p.id) ? 'selected' : ''}>
                   <td><input type="checkbox" aria-label={`Select ${p.name}`} checked={sel.includes(p.id)} onChange={(e) => setSel((c) => (e.target.checked ? [...c, p.id] : c.filter((x) => x !== p.id)))} /></td>
-                  <td className="t-thumb"><ProductVisual product={p} category={catById[p.categoryId]} /></td>
+                  <td className="t-thumb"><ProductVisual product={p} category={catById[p.categoryId]} sizes="64px" /></td>
                   <td><Link to={`/admin/products/${p.id}`}><b>{p.name}</b></Link><br /><small>{p.brand}, {catById[p.categoryId]?.name || 'no category'}</small></td>
                   <td><input className="stock-input wide" inputMode="numeric" defaultValue={p.price} onBlur={(e) => Number(e.target.value) !== p.price && quick(p, { price: Number(e.target.value) || 0 })} aria-label={`Price for ${p.name}`} />{p.originalPrice > p.price && <><br /><small className="muted">was {money(p.originalPrice)}</small></>}</td>
                   <td><input className="stock-input" type="number" min="0" defaultValue={p.stock} onBlur={(e) => Number(e.target.value) !== p.stock && quick(p, { stock: Math.max(0, Number(e.target.value)) })} aria-label={`Stock for ${p.name}`} /></td>

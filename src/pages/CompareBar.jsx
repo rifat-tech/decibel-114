@@ -18,7 +18,7 @@ export default function CompareBar() {
           <div className="container compare-bar-row">
             <b>Compare ({items.length}/{COMPARE_MAX})</b>
             <div className="compare-thumbs">{items.map((p) => (
-              <span key={p.id} className="compare-thumb"><ProductVisual product={p} /><button onClick={() => sh.toggleCompare(p.id)} aria-label={`Remove ${p.name}`}><LuX /></button></span>
+              <span key={p.id} className="compare-thumb"><ProductVisual product={p} sizes="64px" /><button onClick={() => sh.toggleCompare(p.id)} aria-label={`Remove ${p.name}`}><LuX /></button></span>
             ))}</div>
             <button className="btn btn-ghost btn-sm" onClick={sh.clearCompare}>Clear</button>
             <Link to={`/compare?p=${items.map((p) => p.slug).join(',')}`} className="btn btn-primary btn-sm">{items.length > 1 ? 'Compare now' : 'Add more & compare'}</Link>

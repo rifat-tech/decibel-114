@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { photo } from '../lib/img';
 // Product illustrations shown until a real photo is uploaded. Drawn flat, on a white
 // product-shot floor, one consistent light source (top-left) across every device.
 const G = { body: '#2A2A2D', edge: '#161618', mid: '#46454A', light: '#DEDAD3', silver: '#C9C5BE', screenA: '#2B2C31', screenB: '#8C8576', accent: '#C9A86A', led: '#C9A86A' };
@@ -201,7 +202,7 @@ export default function DeviceArt({ type = 'phone', className = '', seed = '' })
 const CAT_ART = { laptop: 'laptop', phone: 'phone', tablet: 'tablet', desktop: 'imac', wearable: 'watch', gadget: 'watch', component: 'storage', office: 'monitor', server: 'switch', sound: 'headphone', monitor: 'monitor', gaming: 'console', network: 'router', security: 'camera', camera: 'dslr', printer: 'printer', accessories: 'charger' };
 export const artFor = (p, cat) => p?.art || CAT_ART[p?.categoryId] || cat?.icon || 'phone';
 
-export function ProductVisual({ product, category, className = '' }) {
+export function ProductVisual({ product, category, className = '', sizes = '(max-width: 640px) 46vw, 280px' }) {
   // Cards and lists load a smaller cut of Cloudinary photos.
   const raw = String(product?.images?.[0] || product?.image || '');
   // 0 = photo with sharp-screen version, 1 = plain photo (sharp version missing), 2 = no usable photo
@@ -211,6 +212,7 @@ export function ProductVisual({ product, category, className = '' }) {
   // Sharp screens (most phones) get the larger cut: supplier photos exist at 600px, Cloudinary at any size.
   const big = /-400x400\.(webp|jpe?g|png)$/i.test(raw) ? raw.replace(/-400x400\.(webp|jpe?g|png)$/i, '-800x800.$1')
     : raw.includes('c_limit,w_1200') ? raw.replace('c_limit,w_1200', 'c_limit,w_960') : '';
+  if (src && level < 2 && raw.startsWith('/img/p/')) return <img {...photo(raw, sizes)} alt={product.name} className={`product-photo ${className}`} loading="lazy" decoding="async" onError={() => setLevel(2)} />;
   if (src && level < 2) return <img src={src} srcSet={big && level === 0 ? `${src} 1x, ${big} 2x` : undefined} alt={product.name} className={`product-photo ${className}`} loading="lazy" decoding="async" onError={() => setLevel((l) => (big && l === 0 ? 1 : 2))} />;
   return <PhotoPending product={product} className={className} />;
 }

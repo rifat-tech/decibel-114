@@ -64,7 +64,7 @@ function Search() {
         <div className="suggest">
           {hits.map((p) => (
             <Link key={p.id} to={`/product/${p.slug}`} className="suggest-row" onClick={() => { setOpen(false); setQ(''); }}>
-              <span className="suggest-img"><ProductVisual product={p} /></span>
+              <span className="suggest-img"><ProductVisual product={p} sizes="64px" /></span>
               <span className="suggest-name">{p.name}</span>
               <b>{p.price ? money(p.price) : 'Ask'}</b>
             </Link>

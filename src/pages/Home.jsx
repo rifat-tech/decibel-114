@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LuShieldCheck, LuTruck, LuWrench, LuBuilding2, LuMessageCircle, LuChevronRight } from 'react-icons/lu';
 import { ProductVisual } from '../components/DeviceArt';
 import { categoryPhoto } from '../lib/catPhoto';
+import { thumb } from '../lib/img';
 import Carousel from '../components/Carousel';
 import { Reveal, SplitWords, Parallax } from '../components/Motion';
 import { useTitle } from '../components/ui';
@@ -70,7 +71,6 @@ const WHY = [
 ];
 
 // Our own photos have small sharp copies in /img/t (scripts/thumbs.py): a 1,500 px photo shrunk to an 80 px tile looks soft.
-const thumb = (u) => (u && u.startsWith('/img/p/') ? u.replace('/img/p/', '/img/t/').replace(/\.(png|jpe?g)$/i, '.webp') : u);
 
 export default function Home() {
   useTitle('');

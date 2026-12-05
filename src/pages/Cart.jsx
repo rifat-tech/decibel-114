@@ -6,6 +6,7 @@ import { Empty, useTitle } from '../components/ui';
 import { useCart } from '../context/CartContext';
 import { useStore } from '../context/StoreContext';
 import { money } from '../config';
+import { thumb } from '../lib/img';
 
 export default function Cart() {
   useTitle('Cart');
@@ -21,7 +22,7 @@ export default function Cart() {
           <AnimatePresence initial={false}>
             {cart.items.map((i) => (
               <motion.li key={i.key} layout exit={{ opacity: 0, height: 0, marginBottom: 0 }} transition={{ duration: 0.18 }} className="cart-item">
-                <Link to={`/product/${i.slug}`} className="cart-thumb">{i.image ? <img src={i.image} alt="" /> : <PhotoPending product={i} />}</Link>
+                <Link to={`/product/${i.slug}`} className="cart-thumb">{i.image ? <img src={thumb(i.image)} alt="" /> : <PhotoPending product={i} />}</Link>
                 <div className="cart-info">
                   <Link to={`/product/${i.slug}`}>{i.name}</Link>
                   <span>{[i.brand, i.option].filter(Boolean).join(', ')}</span>

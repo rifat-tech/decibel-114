@@ -48,7 +48,7 @@ function Picker({ products, exclude, near, onPick, autoFocus, onClose }) {
           {!q && <li className="cmpx-sugg-h">Similar products</li>}
           {list.map((p) => (
             <li key={p.id}><button type="button" onClick={() => { onPick(p); setQ(''); setOpen(false); }}>
-              <span className="cmpx-sugg-img"><ProductVisual product={p} /></span>
+              <span className="cmpx-sugg-img"><ProductVisual product={p} sizes="64px" /></span>
               <span><b>{p.name}</b><small>{priceText(p)}</small></span>
             </button></li>
           ))}
