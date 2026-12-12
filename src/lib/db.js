@@ -168,10 +168,19 @@ export async function getCards() {
   const { cards } = await import('../data/cards.js');
   try {
     const d = await withTimeout(C('settings').get('cards'), 6000);
-    return Array.isArray(d?.list) ? d.list : cards;
+    if (!Array.isArray(d?.list)) return cards;
+    // Built-in cards stay live unless staff deleted them (their slug is then listed in `removed`).
+    const gone = new Set([...(d.removed || []), ...d.list.map((x) => x.slug)]);
+    return [...d.list, ...cards.filter((b) => !gone.has(b.slug))];
   } catch { return cards; }
 }
-export const saveCards = (list) => C('settings').set('cards', { list, updatedAt: Date.now() });
+export async function saveCards(list, removedSlug) {
+  let removed = [];
+  try { removed = (await C('settings').get('cards'))?.removed || []; } catch { /* first save */ }
+  if (removedSlug) removed = [...new Set([...removed, removedSlug])];
+  removed = removed.filter((s) => !list.some((x) => x.slug === s));
+  return C('settings').set('cards', { list, removed, updatedAt: Date.now() });
+}
 
 /* ═════════════ catalog ═════════════
    Base catalog = curated products (catalog.js) + the distributor price list (public/catalog.json, ~5,900 items,

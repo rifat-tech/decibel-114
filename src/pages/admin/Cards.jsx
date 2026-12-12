@@ -43,9 +43,9 @@ export default function Cards() {
   const set = (patch) => setEdit((e) => ({ ...e, v: { ...e.v, ...patch } }));
   const copy = async (s) => { try { await navigator.clipboard.writeText(cardUrl(s)); toast.success('Link copied'); } catch { toast.error('Could not copy'); } };
 
-  const persist = async (next, msg) => {
+  const persist = async (next, msg, removedSlug) => {
     setBusy(true);
-    try { await saveCards(next); setList(next); toast.success(msg); return true; }
+    try { await saveCards(next, removedSlug); setList(next); toast.success(msg); return true; }
     catch (e) { toast.error(errText(e)); return false; }
     finally { setBusy(false); }
   };
@@ -67,7 +67,7 @@ export default function Cards() {
   const remove = async (j) => {
     if (!window.confirm(`Delete the card for ${list[j].name}? Its link will stop working.`)) return;
     const next = list.filter((_, k) => k !== j);
-    if (await persist(next, 'Card deleted')) setEdit(next[0] ? { i: 0, v: { ...BLANK, ...next[0] } } : null);
+    if (await persist(next, 'Card deleted', list[j].slug)) setEdit(next[0] ? { i: 0, v: { ...BLANK, ...next[0] } } : null);
   };
 
   return (
