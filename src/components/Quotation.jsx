@@ -17,6 +17,7 @@ export default function Quotation({ q, settings: s, base = '' }) {
   const items = (q.items || []).filter((i) => i.name);
   const table = q.priceTable !== false;
   const showUnit = items.some((i) => i.unit);
+  const showWarranty = items.some((i) => i.warranty);
   const subtotal = q.subtotal ?? items.reduce((n, i) => n + i.price * i.quantity, 0);
   const sign = q.signatory || {};
   const terms = (q.terms || []).filter(Boolean);
@@ -49,19 +50,20 @@ export default function Quotation({ q, settings: s, base = '' }) {
       {table && (
         <>
           <table className="ix-table qt-table">
-            <thead><tr><th className="n">SL</th><th>Description</th>{showUnit && <th className="c">Unit</th>}<th className="c">Qty</th><th className="r">Unit price (BDT)</th><th className="r">Total (BDT)</th></tr></thead>
+            <thead><tr><th className="n">SL</th><th>Description</th>{showWarranty && <th className="c qt-w">Warranty</th>}{showUnit && <th className="c">Unit</th>}<th className="c">Qty</th><th className="r">Unit price (BDT)</th><th className="r">Total (BDT)</th></tr></thead>
             <tbody>
               {items.map((i, k) => (
                 <tr key={k}>
                   <td className="n">{String(k + 1).padStart(2, '0')}</td>
                   <td><b>{i.name}</b>{i.note && <small>{i.note}</small>}</td>
+                  {showWarranty && <td className="c qt-w">{i.warranty || '—'}</td>}
                   {showUnit && <td className="c">{i.unit || ''}</td>}
                   <td className="c"><b>{i.quantity}</b></td>
                   <td className="r">{amt(i.price)}</td>
                   <td className="r"><b>{amt(i.price * i.quantity)}</b></td>
                 </tr>
               ))}
-              {!items.length && <tr><td colSpan={showUnit ? 6 : 5} className="ix-empty">Items you add appear here.</td></tr>}
+              {!items.length && <tr><td colSpan={5 + showUnit + showWarranty} className="ix-empty">Items you add appear here.</td></tr>}
             </tbody>
           </table>
           <section className="qt-sum">

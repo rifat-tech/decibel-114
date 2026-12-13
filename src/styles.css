@@ -1852,7 +1852,8 @@ input[type="color"] { width: 44px; height: 34px; padding: 2px; border-radius: 8p
 .ni-preview { position: relative; overflow: hidden; }
 .ni-preview .iv { box-shadow: 0 10px 30px -12px rgba(11,27,51,.35); }
 .ni-3 { display: grid; gap: 0 12px; grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 640px) { .ni-3 { grid-template-columns: 1fr; } }
+.ni-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 640px) { .ni-3 { grid-template-columns: 1fr; } .ni-4 { grid-template-columns: 1fr 1fr; } }
 .ni-items-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .ni-item { border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 14px 4px; margin-bottom: 10px; background: #FAFBFD; }
 .ni-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -2073,6 +2074,7 @@ input[type="color"] { width: 44px; height: 34px; padding: 2px; border-radius: 8p
 .qt-subject { margin: 2px 0 10px !important; padding: 7px 12px; }
 .qt-p { margin-bottom: 8px !important; line-height: 1.6; }
 .qt-table td { padding: 8px 10px; }
+.qt-table .qt-w { width: 84px; white-space: nowrap; }
 .qt-table th { padding: 8px 10px; }
 .qt-sum { padding: 10px 0 12px; }
 .pd .ix-totals dl div { padding: 5px 0; }

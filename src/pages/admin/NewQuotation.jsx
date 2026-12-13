@@ -12,7 +12,7 @@ import { useStore } from '../../context/StoreContext';
 import { useAuth } from '../../context/AuthContext';
 
 const UNITS = ['', 'Pcs', 'Set', 'Box', 'Pair', 'Roll', 'Metre', 'Feet', 'Kg', 'Litre', 'Hour', 'Day', 'Month', 'Year', 'Lot', 'Job'];
-const blankItem = () => ({ name: '', note: '', unit: 'Pcs', price: '', quantity: 1 });
+const blankItem = () => ({ name: '', note: '', warranty: '', unit: 'Pcs', price: '', quantity: 1 });
 const num = (v) => Number(String(v ?? '').replace(/[^\d.]/g, '')) || 0;
 const toDateInput = (t) => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const fromDateInput = (v) => { const [y, m, d] = String(v).split('-').map(Number); return y ? new Date(y, m - 1, d, 12).getTime() : Date.now(); };
@@ -32,7 +32,7 @@ function toForm(o, s, { duplicate } = {}) {
     subject: o.subject || '', salutation: o.salutation || 'Dear Sir/Madam,',
     intro: o.intro ?? s.quoteIntro ?? '', closing: o.closing ?? s.quoteClosing ?? '',
     priceTable: o.priceTable !== false, docTitle: o.docTitle || '',
-    items: (o.items || []).length ? o.items.map((i) => ({ name: i.name || '', note: i.note || '', unit: i.unit ?? 'Pcs', price: String(i.price ?? ''), quantity: String(i.quantity ?? 1) })) : [blankItem()],
+    items: (o.items || []).length ? o.items.map((i) => ({ name: i.name || '', note: i.note || '', warranty: i.warranty || '', unit: i.unit ?? 'Pcs', price: String(i.price ?? ''), quantity: String(i.quantity ?? 1) })) : [blankItem()],
     rows: { discount: !!(o.toggles?.discount ?? o.discount > 0), vat: !!(o.toggles?.vat ?? o.vat > 0), delivery: !!(o.toggles?.delivery ?? o.shipping > 0) },
     amounts: { discount: o.discount ? String(o.discount) : '', vatRate: o.vatRate ? String(o.vatRate) : '', shipping: o.shipping ? String(o.shipping) : '' },
     shippingLabel: o.shippingLabel || 'Delivery & installation',
@@ -111,7 +111,7 @@ export default function NewQuotation() {
     return next;
   }));
 
-  const rows = f.priceTable ? f.items.filter((i) => i.name.trim() && num(i.quantity) > 0).map((i) => ({ name: i.name.trim(), note: i.note.trim(), unit: i.unit, price: num(i.price), quantity: num(i.quantity) })) : [];
+  const rows = f.priceTable ? f.items.filter((i) => i.name.trim() && num(i.quantity) > 0).map((i) => ({ name: i.name.trim(), note: i.note.trim(), warranty: (i.warranty || '').trim(), unit: i.unit, price: num(i.price), quantity: num(i.quantity) })) : [];
   const subtotal = rows.reduce((n, i) => n + i.price * i.quantity, 0);
   const discount = f.priceTable && f.rows.discount ? num(f.amounts.discount) : 0;
   const vatRate = f.priceTable && f.rows.vat ? num(f.amounts.vatRate) : 0;
@@ -221,7 +221,8 @@ export default function NewQuotation() {
                   </div>
                   <Field label="Description" hint="Type to pick a product or service from your store."><input list="qt-catalog" value={it.name} onChange={(e) => setItem(i, { name: e.target.value })} /></Field>
                   <Field label="Details under the item" hint="Brand, model, serial no., warranty… Each new line prints on its own line."><textarea rows={3} value={it.note} onChange={(e) => setItem(i, { note: e.target.value })} /></Field>
-                  <div className="ni-3">
+                  <div className="ni-3 ni-4">
+                    <Field label="Warranty"><input value={it.warranty || ''} placeholder="e.g. 3 Years" onChange={(e) => setItem(i, { warranty: e.target.value })} /></Field>
                     <Field label="Unit"><select value={it.unit} onChange={(e) => setItem(i, { unit: e.target.value })}>{UNITS.map((u) => <option key={u} value={u}>{u || '—'}</option>)}</select></Field>
                     <Field label="Qty"><input inputMode="numeric" value={it.quantity} onChange={(e) => setItem(i, { quantity: e.target.value })} /></Field>
                     <Field label="Unit price (BDT)"><input inputMode="decimal" value={it.price} onChange={(e) => setItem(i, { price: e.target.value })} /></Field>
