@@ -53,6 +53,9 @@ const QuotationPage = lazy(() => import('./pages/admin/QuotationPage'));
 const ChallanPage = lazy(() => import('./pages/admin/ChallanPage'));
 const CostSheets = lazy(() => import('./pages/admin/CostSheets'));
 const CostSheet = lazy(() => import('./pages/admin/CostSheet'));
+const Receipts = lazy(() => import('./pages/admin/Receipts'));
+const ReceiptEdit = lazy(() => import('./pages/admin/ReceiptEdit'));
+const ReceiptPage = lazy(() => import('./pages/admin/ReceiptPage'));
 
 function RequireUser({ children }) {
   const { user, loading } = useAuth();
@@ -136,6 +139,7 @@ export default function App() {
                     <Route path="admin/invoice/:id" element={<RequireStaff area="sales"><InvoicePage /></RequireStaff>} />
                     <Route path="admin/quotation/:id" element={<RequireStaff area="sales"><QuotationPage /></RequireStaff>} />
                     <Route path="admin/challan/:id" element={<RequireStaff area="sales"><ChallanPage /></RequireStaff>} />
+                    <Route path="admin/receipt/:id" element={<RequireStaff area="sales"><ReceiptPage /></RequireStaff>} />
                     <Route path="admin" element={<RequireStaff><AdminLayout /></RequireStaff>}>
                       <Route index element={<Dashboard />} />
                       <Route path="orders" element={<RequireStaff area="sales"><Orders /></RequireStaff>} />
@@ -147,6 +151,9 @@ export default function App() {
                       <Route path="quotations/:id/edit" element={<RequireStaff area="sales"><NewQuotation /></RequireStaff>} />
                       <Route path="costsheets" element={<RequireStaff area="sales"><CostSheets /></RequireStaff>} />
                       <Route path="costsheets/:id" element={<RequireStaff area="sales"><CostSheet /></RequireStaff>} />
+                      <Route path="receipts" element={<RequireStaff area="sales"><Receipts /></RequireStaff>} />
+                      <Route path="receipts/new" element={<RequireStaff area="sales"><ReceiptEdit /></RequireStaff>} />
+                      <Route path="receipts/:id/edit" element={<RequireStaff area="sales"><ReceiptEdit /></RequireStaff>} />
                       <Route path="leads" element={<RequireStaff area="sales"><Leads /></RequireStaff>} />
                       <Route path="customers" element={<RequireStaff area="sales"><Customers /></RequireStaff>} />
                       <Route path="inbox" element={<Inbox />} />

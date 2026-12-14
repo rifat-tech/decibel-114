@@ -300,10 +300,11 @@ export const myOrders = (uid) => C('orders').list({ where: [['uid', '==', uid]] 
 // but they are offers, not sales: keep them out of Orders, the dashboard and customer totals.
 const allOrders = () => C('orders').list({ order: ['createdAt', 'desc'], limit: 1000 });
 // Cost sheets (internal costing, source: 'costsheet') are stored the same way and also kept out.
-const NOT_SALES = new Set(['quotation', 'costsheet']);
+const NOT_SALES = new Set(['quotation', 'costsheet', 'receipt']);
 export const adminListOrders = () => allOrders().then((l) => l.filter((o) => !NOT_SALES.has(o.source)));
 export const adminListQuotations = () => allOrders().then((l) => l.filter((o) => o.source === 'quotation'));
 export const adminListCostSheets = () => allOrders().then((l) => l.filter((o) => o.source === 'costsheet'));
+export const adminListReceipts = () => allOrders().then((l) => l.filter((o) => o.source === 'receipt'));
 export const adminGetOrder = (id) => C('orders').get(id);
 export const adminDeleteOrder = (id) => C('orders').remove(id);
 export async function updateOrder(order, patch, by = 'staff') {
