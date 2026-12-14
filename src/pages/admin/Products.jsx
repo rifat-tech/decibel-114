@@ -227,7 +227,8 @@ export function ProductForm() {
         <div>
           <section className="panel">
             <h2>Price and stock</h2>
-            <Field label="Selling price (৳)"><input required inputMode="numeric" value={f.price} onChange={set('price')} /></Field>
+            <Field label="Selling price (৳)" hint="Leave empty to hide the price and show “Request price”."><input inputMode="numeric" value={f.price} onChange={set('price')} /></Field>
+            {!(Number(f.price) > 0) && <Field label="Text instead of the price" hint="e.g. Price will be shared soon. Empty = “Price on request”."><input value={f.priceNote || ''} onChange={set('priceNote')} placeholder="Price will be shared soon" /></Field>}
             <Field label="Regular price (৳)" hint="Optional. Higher than the selling price shows a discount."><input inputMode="numeric" value={f.originalPrice || ''} onChange={set('originalPrice')} /></Field>
             <Field label="Units in stock" hint="0 shows “On order” and turns off Add to cart."><input type="number" min="0" value={f.stock} onChange={set('stock')} /></Field>
             <Field label="Warranty"><input value={f.warranty} onChange={set('warranty')} placeholder="1 year" /></Field>

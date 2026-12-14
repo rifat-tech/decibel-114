@@ -148,7 +148,7 @@ for (const p of products) {
     { '@type': 'ListItem', position: cat ? 3 : 2, name: p.name, item: canonical(`/product/${p.slug}`) }] };
   const body = `<nav><a href="/">Home</a>${cat ? ` › <a href="/shop?cat=${p.categoryId}">${esc(cat)}</a>` : ''}</nav>` +
     `<h1>${esc(p.name)}</h1>${p.images?.[0] ? `<img src="${esc(abs(p.images[0]))}" alt="${esc(p.name)}" width="400" height="400" />` : ''}` +
-    `<p>${p.price ? `Price: ${money(p.price)}` : 'Price on request'}${p.brand ? ` · Brand: ${esc(p.brand)}` : ''}</p>` +
+    `<p>${p.price ? `Price: ${money(p.price)}` : esc(p.priceNote || 'Price on request')}${p.brand ? ` · Brand: ${esc(p.brand)}` : ''}</p>` +
     (p.description ? `<p>${esc(clip(p.description, 1200))}</p>` : '') +
     (specs.length ? `<h2>Specifications</h2><ul>${specs.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>` : '') +
     (points.length ? `<h2>Key features</h2><ul>${points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '') +
