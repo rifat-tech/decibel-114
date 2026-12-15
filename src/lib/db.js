@@ -235,7 +235,10 @@ async function merged({ full, all }) {
   if (!DEMO) PRODUCTS.forEach((p) => byId.set(p.id, { ...p, base: true })); // in demo the curated set lives in the local store
   list.forEach((p) => { if (!byId.has(p.id)) byId.set(p.id, { ...p, base: true }); });
   overrides.forEach((o) => byId.set(o.id, { ...(byId.get(o.id) || {}), ...o }));
-  let products = [...byId.values()].filter((p) => p.status !== 'deleted');
+  // The distributor's "no photo" placeholder (their logo) is never shown, even if an admin edit saved it.
+  const realPhoto = (u) => typeof u === 'string' && !/\/placeholder[-.]/i.test(u);
+  let products = [...byId.values()].filter((p) => p.status !== 'deleted')
+    .map((p) => (p.images?.some((u) => !realPhoto(u)) ? { ...p, images: p.images.filter(realPhoto) } : p));
   if (!all) products = products.filter((p) => (p.status || 'active') === 'active');
   products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   return { t: now(), categories, products, full };
