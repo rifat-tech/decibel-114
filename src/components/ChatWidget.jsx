@@ -46,6 +46,11 @@ export default function ChatWidget() {
   }, [chatId]);
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs, thinking, open]);
   useEffect(() => { if (open) setSeen(msgs.length); }, [open, msgs.length]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', esc); return () => document.removeEventListener('keydown', esc);
+  }, [open]);
   const unread = !open ? msgs.slice(seen).filter((m) => m.from === 'agent').length : 0;
 
   const human = chat && ['waiting', 'open'].includes(chat.status);

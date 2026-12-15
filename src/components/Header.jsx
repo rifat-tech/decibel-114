@@ -56,7 +56,9 @@ function Search() {
   }, []);
   const go = (e) => { e.preventDefault(); setOpen(false); nav(`/shop${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`); };
   return (
-    <form className="hsearch" onSubmit={go} role="search" ref={box}>
+    <form className="hsearch" onSubmit={go} role="search" ref={box}
+      onBlur={(e) => { if (!box.current?.contains(e.relatedTarget)) setOpen(false); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
       <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} placeholder="Search laptops, phones, routers, brands…" aria-label="Search products" />
       {q && <button type="button" className="hsearch-clear" onClick={() => setQ('')} aria-label="Clear search"><LuX /></button>}
       <button className="hsearch-go" aria-label="Search"><LuSearch /></button>
@@ -100,6 +102,22 @@ function CategoryBar({ menu, onAll }) {
   const leave = () => { clearTimeout(t.current); t.current = setTimeout(() => setOpen(null), 140); };
   const loc = useLocation();
   useEffect(() => setOpen(null), [loc.pathname, loc.search]);
+  // A panel opened by keyboard (Tab) or touch must also close on a click/tap outside, on Escape,
+  // and when focus moves out of the bar — not only when the mouse leaves.
+  const bar = useRef();
+  useEffect(() => {
+    if (!open) return undefined;
+    const out = (e) => { if (!bar.current?.contains(e.target)) { clearTimeout(t.current); setOpen(null); } };
+    const esc = (e) => {
+      if (e.key !== 'Escape') return;
+      clearTimeout(t.current); setOpen(null);
+      bar.current?.querySelector('.catbar-item.on')?.focus({ preventScroll: true });
+    };
+    document.addEventListener('pointerdown', out);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const blur = (e) => { if (!bar.current?.contains(e.relatedTarget)) { clearTimeout(t.current); setOpen(null); } };
   const cat = menu.find((c) => c.id === open);
   // The list scrolls sideways when the categories do not fit; arrows show which way there is more.
   const list = useRef();
@@ -129,7 +147,7 @@ function CategoryBar({ menu, onAll }) {
     return () => el.removeEventListener('wheel', wheel);
   }, []);
   return (
-    <div className="catbar" onMouseLeave={leave}>
+    <div className="catbar" ref={bar} onMouseLeave={leave} onBlur={blur}>
       <div className="container catbar-row">
         <button className="catbar-all" onClick={onAll}>All categories</button>
         <div className={`catbar-scroll ${edge.left ? 'can-left' : ''} ${edge.right ? 'can-right' : ''}`}>
@@ -180,6 +198,10 @@ function CategoryBar({ menu, onAll }) {
 
 function MenuDrawer({ menu, onClose }) {
   const [active, setActive] = useState(null);
+  useEffect(() => {
+    const esc = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc); return () => document.removeEventListener('keydown', esc);
+  }, [onClose]);
   const cat = menu.find((c) => c.id === active);
   return (
     <>

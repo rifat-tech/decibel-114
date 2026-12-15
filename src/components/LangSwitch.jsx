@@ -75,7 +75,7 @@ export default function LangSwitch() {
   const cur = LANGS.find((l) => l.code === lang);
   if (off) return null;
   return (
-    <div className="lang notranslate" translate="no" ref={ref}>
+    <div className="lang notranslate" translate="no" ref={ref} onBlur={(e) => { if (!ref.current?.contains(e.relatedTarget)) setOpen(false); }}>
       <button className="lang-btn" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open} aria-label={`Language: ${cur.label}. Change language`}>
         <LuLanguages /><span>{cur.short}</span>
       </button>

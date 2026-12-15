@@ -197,7 +197,7 @@ const expand = (p) => {
     status: 'active', warranty: 'Official brand warranty', tags: [], options: [], featured: false, createdAt: 0,
     ...p,
     soon: !!p.soon, newArrival: !!p.newArrival, deal: !!p.deal, specs,
-    images: (p.images || []).map((u) => (u.startsWith('~') ? IMG_CDN + u.slice(1) : u)),
+    images: (p.images || []).filter((u) => !/\/placeholder[-.]/i.test(u)).map((u) => (u.startsWith('~') ? IMG_CDN + u.slice(1) : u)),
     shortDescription: p.shortDescription || specs.slice(0, 3).map((x) => x.value).join(' · '),
   };
 };
