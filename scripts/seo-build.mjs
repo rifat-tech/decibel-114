@@ -86,7 +86,7 @@ for (const seg of [IT_SOLUTIONS, AGRICULTURE]) {
     ((seg.materials || []).length ? `<h2>${esc(seg.materialsTitle)}</h2>${seg.materials.map(([t, d]) => `<h3>${esc(t)}</h3><ul>${String(d).split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}` : '') +
     `<h2>${esc(seg.industriesTitle)}</h2><ul>${seg.industries.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` +
     `<h2>Questions, answered</h2>${seg.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
-  urls.push([page({ urlPath: seg.path, title: seg.seoTitle, description: seg.seoDescription, keywords: seg.keywords, image: unsplash(seg.hero, 1200), ld: serviceLd(seg), body }), '0.9', 'weekly']);
+  urls.push([page({ urlPath: seg.path, title: seg.seoTitle, description: seg.seoDescription, keywords: seg.keywords, image: /^photo-/.test(seg.hero) ? unsplash(seg.hero, 1200) : SITE_URL + seg.hero, ld: serviceLd(seg), body }), '0.9', 'weekly']);
 }
 
 // Other store pages

@@ -22,7 +22,7 @@ export const IT_SOLUTIONS = {
   eyebrow: 'Decibel-114 IT Solutions',
   title: 'Enterprise IT, designed and delivered end to end.',
   intro: 'From a single office floor to a multi-site factory, we survey, design, supply, install and support the complete IT infrastructure, with one team accountable from the first visit to long after handover.',
-  hero: 'photo-1683322499436-f4383dd59f5a',
+  hero: '/img/seg/it-hero.webp',
   ctaImage: 'photo-1698668975271-2ba9a323be6b',
   trust: ['Free site survey', 'Authorised brand products', 'Installation by our engineers', 'Corporate invoice and VAT'],
   servicesTitle: 'Solutions for every layer of your IT.',
