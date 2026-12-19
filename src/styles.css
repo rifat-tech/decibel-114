@@ -2251,9 +2251,9 @@ input[type="color"] { width: 44px; height: 34px; padding: 2px; border-radius: 8p
 .mr-meta div { border: 1.5px solid var(--ix-ink); padding: 5px 10px; display: grid; gap: 1px; min-height: 42px; }
 .mr-meta span { font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ix-soft); font-weight: 700; }
 .mr-meta b { font-size: 13px; font-weight: 800; }
-.mr-meta .mr-amt { background: var(--ix-ink); }
-.mr-meta .mr-amt span { color: #C9CED4; }
-.mr-meta .mr-amt b { color: var(--ix-acc); font: 800 21px/1.1 'Barlow Condensed', 'Archivo', sans-serif; letter-spacing: .02em; }
+.mr-meta .mr-amt { border-width: 2.5px; box-shadow: inset 5px 0 0 var(--ix-acc); padding-left: 16px; }
+.mr-meta .mr-amt span { color: var(--ix-ink); }
+.mr-meta .mr-amt b { color: var(--ix-ink); font: 800 21px/1.1 'Barlow Condensed', 'Archivo', sans-serif; letter-spacing: .02em; }
 .mr-body { display: grid; gap: 3px; padding: 4px 0 8px; position: relative; z-index: 1; }
 .mr-line { display: flex; align-items: baseline; gap: 8px; min-height: 25px; }
 .mr-line span { flex: none; font-size: 10px; color: var(--ix-soft); white-space: nowrap; }
@@ -2271,8 +2271,8 @@ input[type="color"] { width: 44px; height: 34px; padding: 2px; border-radius: 8p
 .mr-sum dl { display: grid; border: 1.5px solid var(--ix-ink); }
 .mr-sum dl div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 9px; border-bottom: 1px solid var(--ix-line); font-size: 10.5px; color: var(--ix-soft); min-height: 22px; align-items: center; }
 .mr-sum dd { margin: 0; font-weight: 700; color: var(--ix-ink); }
-.mr-sum .mr-due { background: var(--ix-ink); border-bottom: 0; color: #fff; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 9.5px; }
-.mr-sum .mr-due dd { color: var(--ix-acc); font-size: 12.5px; }
+.mr-sum .mr-due { border-top: 2px solid var(--ix-ink); border-bottom: 0; color: var(--ix-ink); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 9.5px; min-height: 26px; box-shadow: inset 4px 0 0 var(--ix-acc); }
+.mr-sum .mr-due dd { color: var(--ix-ink); font-size: 12.5px; }
 .mr-sum p { margin-top: 6px; font-size: 8.5px; color: var(--ix-mute); }
 .mr-sign { display: grid; }
 .mr-sign-art { min-height: 84px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
