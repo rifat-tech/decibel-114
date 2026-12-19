@@ -139,7 +139,7 @@ export default function ReceiptEdit() {
           <section className="panel">
             <h2>Signature &amp; note</h2>
             <div className="ni-3">
-              <Field label="Received by" hint={`Empty = ${s.quoteSignName || 'the pad signatory'}`}><input value={f.receivedBy} onChange={set('receivedBy')} /></Field>
+              <Field label="Received by" hint="Optional — shown small under “Authorised signature”. Leave empty for no name."><input value={f.receivedBy} onChange={set('receivedBy')} /></Field>
               {f.receivedBy && <Field label="Their designation"><input value={f.receivedByTitle} onChange={set('receivedByTitle')} /></Field>}
             </div>
             <Field label="Note under the totals (optional)" hint="Empty = “Cheque and online payments are subject to realisation.”"><input value={f.note} onChange={set('note')} /></Field>

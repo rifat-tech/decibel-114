@@ -28,8 +28,6 @@ function Copy({ r, s, base, copy }) {
   const bill = Number(r.billTotal) || 0;
   const paidBefore = Number(r.paidBefore) || 0;
   const due = Math.max(0, bill - paidBefore - (Number(r.amount) || 0));
-  const signName = s.quoteSignName || s.signatoryName || '';
-  const signTitle = s.quoteSignTitle || s.signatoryTitle || '';
   return (
     <section className="mr-copy">
       <div className="ix-bar"><span /></div>
@@ -90,14 +88,14 @@ function Copy({ r, s, base, copy }) {
         </div>
         <div className="mr-sign">
           <div className="mr-sign-art" />
-          <div className="mr-sign-line"><b>Customer’s signature</b></div>
+          <div className="mr-sign-line"><b>Customer’s signature</b><span>Name &amp; date</span></div>
         </div>
         <div className="mr-sign">
           <div className="mr-sign-art">
             {s.quoteSignature && !blank && <img className="ix-signature" src={s.quoteSignature} alt="Signature" />}
             {s.invoiceSeal !== false && (s.invoiceSealImage ? <img className="ix-seal" src={s.invoiceSealImage} alt="Company seal" /> : <Seal name={store} place={s.sealPlace || 'Dhaka • Bangladesh'} base={base} />)}
           </div>
-          <div className="mr-sign-line"><b>{r.receivedBy || signName || 'Authorised signature'}</b>{(r.receivedBy ? r.receivedByTitle : signTitle) && <span>{r.receivedBy ? r.receivedByTitle : signTitle}</span>}<span>For {store}</span></div>
+          <div className="mr-sign-line"><b>Authorised signature</b>{r.receivedBy && <span>{[r.receivedBy, r.receivedByTitle].filter(Boolean).join(', ')}</span>}<span>For {store}</span></div>
         </div>
       </div>
     </section>
