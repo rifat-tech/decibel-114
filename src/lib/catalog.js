@@ -51,10 +51,15 @@ function P(categoryId, subcategory, brand, name, price, originalPrice, art, spec
     featured: !!extra.featured, newArrival: !!extra.new, deal: !!extra.deal,
     tags: extra.tags || [],
     options: extra.options || [],
-    images: (IMAGES[slug(name)] || []).map((u) => (import.meta.env?.BASE_URL || '/') + u.slice(1)),
+    images: [...(extra.images || []), ...(IMAGES[slug(name)] || []).map((u) => (import.meta.env?.BASE_URL || '/') + u.slice(1))],
     createdAt: T - n * 60000,
   };
 }
+
+// Official product photos from apple.com / belkin.com (1200 px)
+const AP = (n) => `https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/${n}?wid=1200&hei=1200&fmt=jpeg&qlt=90&bgc=ffffff`;
+const BK = (p) => `https://www.belkin.com/dw/image/v2/BGBH_PRD/on/demandware.static/-/Sites-master-product-catalog-blk/default/${p}?sw=1200&sh=1200&sm=fit&sfrm=png`;
+const WATCH = (band, c, size, face) => AP(`${band}+watch-case-${size}-aluminum-${c}-nc-${face}_VW_34FR+watch-face-${size}-aluminum-${c}-${face}_VW_34FR`);
 
 const RAW = [
   /* ── iPhone ── */
@@ -87,15 +92,17 @@ const RAW = [
     'Apple’s first foldable iPhone. Register interest and we will call you when stock lands.', { tags: ['fold', 'foldable'] }),
 
   /* ── MacBook ── */
-  P('laptop', 'MacBook', 'Apple', 'MacBook Neo 13-inch 256GB', 97000, 99000, 'laptop',
-    'Chip: A18 Pro, 6-core CPU, 5-core GPU; Memory: 8GB unified; Storage: 256GB SSD; Display: 13" Liquid Retina (2408 x 1506); Features: Magic Keyboard with Touch ID, Wi-Fi 6E, Bluetooth 6',
-    'The most affordable MacBook, built for students and everyday work.', { featured: true, new: true, tags: ['macbook neo', 'student laptop'] }),
-  P('laptop', 'MacBook', 'Apple', 'MacBook Neo 13-inch 512GB', 112000, 115000, 'laptop',
-    'Chip: A18 Pro, 6-core CPU, 5-core GPU; Memory: 8GB unified; Storage: 512GB SSD; Display: 13" Liquid Retina (2408 x 1506); Features: Magic Keyboard with Touch ID, Wi-Fi 6E, Bluetooth 6',
-    'MacBook Neo with double the storage for photos and projects.', { new: true }),
-  P('laptop', 'MacBook', 'Apple', 'MacBook Air M5 13-inch 16GB/512GB', 161500, 175000, 'laptop',
-    'Chip: Apple M5, 10-core CPU, 8-core GPU; Memory: 16GB unified; Storage: 512GB SSD; Display: 13.6" Liquid Retina (2560 x 1664), True Tone; Features: Backlit Magic Keyboard, Touch ID',
-    'Fanless, silent and light. The MacBook most people should buy.', { featured: true, deal: true, tags: ['macbook air', 'm5'] }),
+  P('laptop', 'MacBook', 'Apple', 'MacBook Neo 13-inch 256GB', 87000, 99000, 'laptop',
+    'Model: MHFD4ZP/A; Colour: Citrus; Chip: A18 Pro, 6-core CPU, 5-core GPU; Memory: 8GB unified; Storage: 256GB SSD; Display: 13" Liquid Retina (2408 x 1506); Features: Magic Keyboard with Touch ID, Wi-Fi 6E, Bluetooth 6',
+    'The most affordable MacBook, built for students and everyday work.', { featured: true, new: true, tags: ['macbook neo', 'student laptop'], images: [AP('macbook-neo-citrus-cto-hero-202603')], options: [{ name: 'Colour', values: [{ label: 'Citrus' }] }] }),
+  P('laptop', 'MacBook', 'Apple', 'MacBook Neo 13-inch 512GB', 95000, 115000, 'laptop',
+    'Model: MHFE4ZP/A; Colour: Citrus; Chip: A18 Pro, 6-core CPU, 5-core GPU; Memory: 8GB unified; Storage: 512GB SSD; Display: 13" Liquid Retina (2408 x 1506); Features: Magic Keyboard with Touch ID, Wi-Fi 6E, Bluetooth 6',
+    'MacBook Neo with double the storage for photos and projects.', { new: true, images: [AP('macbook-neo-citrus-cto-hero-202603')], options: [{ name: 'Colour', values: [{ label: 'Citrus' }] }] }),
+  P('laptop', 'MacBook', 'Apple', 'MacBook Air M5 13-inch 16GB/512GB', 148500, 175000, 'laptop',
+    'Model: MDH74ZP/A (Silver), MDHE4ZP/A (Midnight), MDHH4ZP/A (Sky Blue), MDHA4ZP/A (Starlight); Chip: Apple M5, 10-core CPU, 8-core GPU; Memory: 16GB unified; Storage: 512GB SSD; Display: 13.6" Liquid Retina (2560 x 1664), True Tone; Features: Backlit Magic Keyboard, Touch ID',
+    'Fanless, silent and light. The MacBook most people should buy.', { featured: true, deal: true, tags: ['macbook air', 'm5'],
+      images: ['skyblue', 'midnight', 'silver', 'starlight'].map((c) => AP(`mba13-${c}-select-202503`)),
+      options: [{ name: 'Colour', values: [{ label: 'Silver' }, { label: 'Midnight' }, { label: 'Sky Blue' }, { label: 'Starlight' }] }] }),
   P('laptop', 'MacBook', 'Apple', 'MacBook Air M5 13-inch 10-core GPU 1TB', 215000, 225000, 'laptop',
     'Chip: Apple M5, 10-core CPU, 10-core GPU; Memory: 16GB or 24GB unified; Storage: 1TB SSD; Display: 13.6" Liquid Retina (2560 x 1664); Features: Backlit Magic Keyboard, Touch ID',
     'The 13-inch Air with the faster GPU and a full terabyte of storage.', { tags: ['macbook air', 'm5'] }),
@@ -159,9 +166,11 @@ const RAW = [
     'Workstation power in a compact desktop for studios and editors.', { tags: ['mac studio'] }),
 
   /* ── Apple Watch ── */
-  P('wearable', 'Apple Watch', 'Apple', 'Apple Watch Series 12', 62300, 67999, 'watch',
-    'Display: Always-On Retina, LTPO3; Chip: S11; Sensors: ECG, blood oxygen, temperature; Water: 50m, IP6X',
-    'The newest Apple Watch for health, fitness and safety features.', { featured: true, new: true, tags: ['apple watch'] }),
+  P('wearable', 'Apple Watch', 'Apple', 'Apple Watch Series 12', 53000, 67999, 'watch',
+    'Model: MJEJ4X/A (Space Grey case, Navy Blue band), MJEP4X/A (Light Gold case, Sand band); Size: 46mm aluminium case, GPS; Band: Sport Band M/L; Display: Always-On Retina, LTPO3; Chip: S11; Sensors: ECG, blood oxygen, temperature; Water: 50m, IP6X',
+    'The newest Apple Watch for health, fitness and safety features.', { featured: true, new: true, tags: ['apple watch'],
+      images: [WATCH('MJVT4ref_VW_34FR_NCE', 'spacegray', 46, 's12'), WATCH('MJVL4ref_VW_34FR_NCE', 'lightgold', 46, 's12')],
+      options: [{ name: 'Colour', values: [{ label: 'Space Grey / Navy Blue band' }, { label: 'Light Gold / Sand band' }] }] }),
   P('wearable', 'Apple Watch', 'Apple', 'Apple Watch Series 11', 45300, 48999, 'watch',
     'Display: Always-On Retina, LTPO3; Chip: S10; Sensors: ECG, blood oxygen, temperature; Water: 50m, IP6X',
     'Full health tracking for less than the newest model.', { deal: true, tags: ['apple watch'] }),
@@ -199,9 +208,9 @@ const RAW = [
   P('accessories', 'Apple accessories', 'Apple', 'Apple AirTag (2nd Gen)', 4200, 4599, 'tag',
     'Chip: 2nd Gen Ultra Wideband; Water and dust: IP67; Connectivity: Bluetooth, NFC; Battery: Replaceable CR2032',
     'Find keys, bags and luggage with the Find My network.', { new: true, tags: ['airtag', 'tracker'] }),
-  P('accessories', 'Apple accessories', 'Apple', 'Apple 20W USB-C Power Adapter', 2295, 2550, 'charger',
-    'Output: 20W; Connector: USB-C; Compatibility: iPhone, iPad, AirPods',
-    'Fast-charge an iPhone to about 50% in roughly 30 minutes.', { tags: ['charger', 'adapter'] }),
+  P('accessories', 'Apple accessories', 'Apple', 'Apple 20W USB-C Power Adapter', 2000, 2550, 'charger',
+    'Model: MUVT3ZP/A; Output: 20W; Connector: USB-C; Compatibility: iPhone, iPad, AirPods',
+    'Fast-charge an iPhone to about 50% in roughly 30 minutes.', { tags: ['charger', 'adapter'], images: [AP('MUVT3'), AP('MUVT3_AV1')] }),
   P('accessories', 'Apple accessories', 'Apple', 'Apple 40W Dynamic Power Adapter (60W Max)', 5228, 6299, 'charger',
     'Output: 40W, up to 60W dynamic; Connector: USB-C; Compatibility: iPhone, iPad, MacBook Air',
     'One compact charger that can also top up a MacBook Air.', { tags: ['charger'] }),
@@ -351,6 +360,19 @@ const RAW = [
   P('accessories', 'Memory card', 'SanDisk', 'SanDisk Extreme PRO 128GB SDXC 200MB/s', 5200, 0, 'storage',
     'Capacity: 128GB; Class: UHS-I, V30, U3; Read: Up to 200MB/s',
     'Fast SD card for 4K video and burst photos.', { tags: ['sandisk', 'sd card'] }),
+  /* ── Added Dec 2026 (appended so existing product ids stay the same) ── */
+  P('wearable', 'Apple Watch', 'Apple', 'Apple Watch SE 3 GPS 44mm Midnight Aluminium Case with Navy Blue Sport Band', 32000, 0, 'watch',
+    'Model: MJL94X/A; Size: 44mm aluminium case, GPS; Colour: Midnight case, Navy Blue Sport Band M/L; Display: Always-On Retina; Chip: S10; Sensors: Heart rate, sleep tracking, crash detection; Water: 50m',
+    'The affordable Apple Watch with an always-on display and the essentials for health and safety.', { new: true, tags: ['apple watch', 'apple watch se'],
+      images: [WATCH('MJVT4ref_SR_SE_VW_34FR', 'midnight', 44, 'se3')] }),
+  P('accessories', 'Charger', 'Belkin', 'Belkin BoostCharge 30W Compact USB-C Wall Charger', 1700, 0, 'charger',
+    'Model: 4925EV (WCA005); Output: 30W USB-C PD 3.0 with PPS; Ports: 1 x USB-C; Compatibility: iPhone, iPad, MacBook Air, Samsung fast charging',
+    'Small 30W USB-C charger that fast-charges iPhone and tops up a MacBook Air.', { new: true, tags: ['charger', 'belkin', '30w'],
+      images: [BK('dw204c7ea1/images/hi-res/7/7f914c0ba6df822_WCA005dqWHFrontBottom_Web.jpg'), BK('dwe28eeac5/images/hi-res/1/1fa54a44ad61d2a8_belkin-WCA005-boostcharge-30w-wall-charger-amazon-gg1-v01-r01-1600x1600-us__lz__en_US.jpg')] }),
+  P('accessories', 'Charger', 'Belkin', 'Belkin BoostCharge Pro 65W Dual USB-C GaN Wall Charger', 3500, 0, 'charger',
+    'Model: 4225EV (WCH013); Output: 65W total (single port up to 65W), USB-C PD 3.0 with PPS; Ports: 2 x USB-C; Technology: GaN, compact',
+    'Charge a MacBook and an iPhone together from one compact GaN charger.', { new: true, tags: ['charger', 'belkin', '65w', 'gan'],
+      images: [BK('dw76447a99/images/hi-res/6/6eba9cefdc53b129_WCH013_Belkin_65W%20Dual%20USB-C%20Wall%20Charger_DQ%2065W%2034%20WHITE_WEB.jpg'), BK('dw74110676/images/hi-res/e/46d7e26ed0ad617d_WCH013dqWH-boostcharge-pro-dual-usbc-gan-wall-charger-with-pps-65w-webgg02-6000x6000-us__lz__en_US.jpg')] }),
 ];
 
 export const BRANDS_FEATURED = ['Apple', 'Samsung', 'Sony', 'ASUS', 'Lenovo', 'Xiaomi', 'Ubiquiti', 'Starlink', 'Hikvision', 'JBL', 'Marshall', 'Nintendo'];
