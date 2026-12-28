@@ -50,7 +50,7 @@ function P(categoryId, subcategory, brand, name, price, originalPrice, art, spec
     warranty: extra.warranty || (brand === 'Apple' ? '1 year Apple warranty' : '1 year'),
     featured: !!extra.featured, newArrival: !!extra.new, deal: !!extra.deal,
     tags: extra.tags || [],
-    options: extra.options || [],
+    options: (extra.options || []).map((o) => ({ ...o, values: o.values.map((v) => ({ price, ...v })) })),
     images: [...(extra.images || []), ...(IMAGES[slug(name)] || []).map((u) => (import.meta.env?.BASE_URL || '/') + u.slice(1))],
     createdAt: T - n * 60000,
   };
