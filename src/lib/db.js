@@ -204,7 +204,7 @@ const expand = (p) => {
 function loadPriceList() {
   if (!listPromise) {
     const base = import.meta.env.BASE_URL || '/';
-    const get = (f, empty) => fetch(base + f).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
+    const get = (f, empty) => fetch(base + f + '?v=' + __BUILD__).then((r) => (r.ok ? r.json() : empty)).catch(() => empty);
     listPromise = Promise.all([get('catalog.json', { products: [] }), get('image-map.json', null)])
       .then(([d, map]) => d.products.map((p) => {
         const x = expand(p);
